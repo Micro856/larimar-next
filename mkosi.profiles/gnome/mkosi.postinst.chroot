@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+set -xeuo pipefail
+
+rm -rf /usr/share/gnome-initial-setup/vendor.conf
