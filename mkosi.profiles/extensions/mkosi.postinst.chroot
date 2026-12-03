@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+set -xeuo pipefail
+
+git clone https://github.com/blue-build/modules.git /tmp/bluebuild/modules
+git clone https://github.com/blue-build/cli.git /tmp/bluebuild/cli
+cp -r /tmp/bluebuild/modules/modules /tmp/modules
+cp -r /tmp/bluebuild/cli/scripts /tmp/scripts
+/tmp/scripts/run_module.sh 'gnome-extensions' \
+  '{"type":"gnome-extensions","install":["6523","3956","10809","8505","10017","1007","6162","8969","3193"]}'
