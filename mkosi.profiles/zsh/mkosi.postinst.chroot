@@ -2,7 +2,9 @@
 
 set -xeuo pipefail
 
-tee /etc/default/useradd <<EOF
+( 
+    . /etc/default/useradd
+    tee /etc/default/useradd <<EOF
 # useradd defaults file
 GROUP=100
 HOME=/var/home
@@ -12,3 +14,4 @@ SHELL=/usr/bin/zsh
 SKEL=/etc/skel
 CREATE_MAIL_SPOOL=yes
 EOF
+)

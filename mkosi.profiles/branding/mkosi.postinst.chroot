@@ -10,7 +10,6 @@ ln -s /usr/share/pixmaps/system-logo-white.png /usr/share/plymouth/themes/spinne
 
 plymouth-set-default-theme bgrt
 
-
 # Release
 (
     . /usr/lib/os-release

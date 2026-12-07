@@ -8,3 +8,33 @@ cp -r /tmp/bluebuild/modules/modules /tmp/modules
 cp -r /tmp/bluebuild/cli/scripts /tmp/scripts
 TARGETARCH=$(uname -m) /tmp/scripts/run_module.sh 'gnome-extensions' \
   '{"type":"gnome-extensions","install":["6523","3956","10809","8505","10017","1007","6162","8969","3193","36"]}'
+
+rm -rf /usr/share/glib-2.0/schemas/org.gnome.shell.gschema.override
+(
+  . /usr/share/glib-2.0/schemas/larimar.gschema.override
+  tee /usr/share/glib-2.0/schemas/larimar.gschema.override <<EOF
+[org.gnome.desktop.background]
+color-shading-type='solid'
+picture-options='zoom'
+picture-uri='file:///usr/share/backgrounds/gnome/glass-chip-l.jxl'
+picture-uri-dark='file:///usr/share/backgrounds/gnome/glass-chip-l.jxl'
+
+[org.gnome.desktop.interface]
+gtk-theme='adw-gtk3'
+
+[org.gnome.desktop.screensaver]
+color-shading-type='solid'
+picture-options='zoom'
+picture-uri='file:///usr/share/backgrounds/gnome/glass-chip-l.jxl'
+
+[org.gnome.desktop.wm.preferences]
+button-layout='appmenu:minimize,close'
+
+[org.gnome.shell]
+enabled-extensions=['gsconnect@andyholmes.github.io', 'blur-my-shell@aunetx', 'panel-workspace-scroll@polymeilex.github.io', 'rounded-window-corners@fxgn', 'gnome-fuzzy-app-search@gnome-shell-extensions.Czarlie.gitlab.com', 'static-workspace-background@CleoMenezesJr.github.io', 'Bluetooth-Battery-Meter@maniacx.github.com', 'tailscale-gnome@diskmth.fr', 'windowIsReady_Remover@nunofarruca@gmail.com']
+always-show-log-out=true
+favorite-apps=['org.gnome.Nautilus.desktop', 'com.google.Chrome.desktop', 'io.github.kolunmi.Bazaar.desktop']
+EOF
+)
+rm -rf /usr/share/glib-2.0/schemas/gschemas.compiled
+glib-compile-schemas /usr/share/glib-2.0/schemas
