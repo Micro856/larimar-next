@@ -15,7 +15,7 @@ plymouth-set-default-theme bgrt
 (
     . /usr/lib/os-release
     IMAGE_NAME="larimar-next"
-    HOME_URL="https://github.com/Micro856/larimar"
+    HOME_URL="https://github.com/Micro856/larimar-next"
 
     tee /usr/lib/os-release <<EOF
 NAME="${IMAGE_NAME^}"
