@@ -10,6 +10,7 @@ TARGETARCH=$(uname -m) /tmp/scripts/run_module.sh 'gnome-extensions' \
   '{"type":"gnome-extensions","install":["6523","3956","10809","8505","10017","1007","6162","8969","3193","36"]}'
 
 rm -rf /usr/share/glib-2.0/schemas/org.gnome.shell.gschema.override
+touch /usr/share/glib-2.0/schemas/larimar.gschema.override
 (
   . /usr/share/glib-2.0/schemas/larimar.gschema.override
   tee /usr/share/glib-2.0/schemas/larimar.gschema.override <<EOF
