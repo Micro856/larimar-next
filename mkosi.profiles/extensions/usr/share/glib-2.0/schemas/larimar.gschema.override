@@ -11,8 +11,6 @@ gtk-theme='adw-gtk3'
 color-shading-type='solid'
 picture-options='zoom'
 picture-uri='file:///usr/share/backgrounds/gnome/glass-chip-l.jxl'
-primary-color='#26a269'
-secondary-color='#000000'
 
 [org.gnome.desktop.wm.preferences]
 button-layout='appmenu:minimize,close'

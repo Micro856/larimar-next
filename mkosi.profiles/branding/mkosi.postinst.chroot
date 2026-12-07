@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+
+set -xeuo pipefail
+
+# Plymouth
+
+rm -rf /usr/share/plymouth/themes/spinner/watermark.png
+
+ln -s /usr/share/pixmaps/system-logo-white.png /usr/share/plymouth/themes/spinner/bgrt-fallback.png
+
+plymouth-set-default-theme bgrt
+
+
+# Release
+(
+    . /usr/lib/os-release
+    IMAGE_NAME="larimar-next"
+    HOME_URL="https://github.com/Micro856/larimar"
+
+    tee /usr/lib/os-release <<EOF
+NAME="${IMAGE_NAME^}"
+ID="${IMAGE_NAME}"
+ID_LIKE="$ID"
+PRETTY_NAME="${IMAGE_NAME^}"
+VERSION="$VERSION"
+VERSION_ID="$VERSION_ID"
+LOGO="${IMAGE_NAME}"
+HOME_URL="${HOME_URL}"
+BUG_REPORT_URL="${HOME_URL}/issues"
+SUPPORT_URL=\"${HOME_URL}/issues
+CPE_NAME="cpe:/o:Micro856:${IMAGE_NAME}"
+DOCUMENTATION_URL="${HOME_URL}"
+DEFAULT_HOSTNAME="${IMAGE_NAME}-????-????"
+EOF
+
+)
